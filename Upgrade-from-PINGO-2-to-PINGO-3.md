@@ -17,3 +17,7 @@ Please also note the style changes in PINGO 3: Now, you can set several variable
 # Help
 
 If you need help, find any bugs or wish to report feedback, please use our [Github Issue Tracker](https://github.com/PingoUPB/PINGOWebApp/issues/new). Support for open source installations via email is only provided with best efforts.
+
+# Example screenshot
+
+![Screenshot of PINGO 3.1 OS](http://i.imgsafe.org/9d7e5c6.png)
