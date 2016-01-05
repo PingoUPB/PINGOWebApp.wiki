@@ -8,11 +8,12 @@ Please do not imitate the current design at pingo.upb.de, so users can distingui
 
 # Logo
 
-To change the logo at the top left, change the file at `app/assets/images/logo.svg`. There are also some more icons/logos (such as iOS splash screens, fav icons and so on) placed in the /public folder.
+To change the logo at the top left, change the file at `app/assets/images/logo.svg`. There are also some more icons/logos (such as iOS splash screens, fav icons and so on) placed in the `public` folder.
 
-# Legal info
+# Footer / Legal info
 
-You should customize the legal info in the `app/views/layouts/application.html.erb`, i. e. put a link to your imprint page and change the `public/privacy_policy.html` to match your privacy policy.
+You should customize the footer and info in the `app/views/layouts/application.html.erb`, i. e. put a link to your imprint page and change the `public/privacy_policy.html` to match your privacy policy.
+Also, set the "upb"-translation key with the name of your university in `config/locales/defaults/(de|en).yml`
 
 # Future updates
 
