@@ -42,8 +42,53 @@ This config serves myPINGO via SSL (and forces https), has SPDY enabled and uses
                 proxy_set_header X-Forwarded-Server $host;
                 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
                 #proxy_pass http://127.0.0.1:5000;  # use this if served on a http port
-                proxy_pass http://unix:/tmp/pingo.sock:;   # use this if served on a unix socket
+                proxy_pass http://unix:/tmp/mypingo.sock:;   # use this if served on a unix socket
         }
     }
 
-We might also upload an excerpt from our own config file in the future.
+
+# Example Apache2 config, excerpt
+This only contains the important parts: Setting the webroot (= /public) and enabling the reverse proxy for all requests for which no file was found on the file system.
+
+	...
+	DocumentRoot "/Users/services/Sites/mypingo/public"
+	<Directory "/Users/services/Sites/mypingo/public">
+	    # The Options directive is both complicated and important.  Please see
+	    # http://httpd.apache.org/docs/2.4/mod/core.html#options
+	    # for more information.
+	    #
+	    Options FollowSymLinks
+	    #MultiviewsMatch Any
+
+	    #
+	    # AllowOverride controls what directives may be placed in .htaccess files.
+	    # It can be "All", "None", or any combination of the keywords:
+	    #   AllowOverride FileInfo AuthConfig Limit
+	    #
+	    AllowOverride None
+
+	    #
+	    # Controls who can get stuff from this server.
+	    #
+	    Require all granted
+	</Directory>
+
+
+	#
+	# proxies requests to Rails server
+	# 
+	<Proxy balancer://thin>
+	    BalancerMember http://127.0.0.1:5000
+	</Proxy>
+
+	# Redirect all non-static requests to thin
+	RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_FILENAME} !-f
+	RewriteRule ^/(.*)$ balancer://thin%{REQUEST_URI} [P,QSA,L]
+
+	ProxyPreserveHost On
+	ProxyRequests Off
+	ProxyVia Off
+	ProxyPass / balancer://thin/
+	ProxyPassReverse / balancer://thin/
+	ProxyPreserveHost on
+	...
